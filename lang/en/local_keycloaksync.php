@@ -1,0 +1,44 @@
+<?php
+// This file is part of Moodle - http://moodle.org/
+
+$string['pluginname'] = 'Keycloak sync';
+$string['settings:servercreatedfilter'] = 'Keycloak supports createdAfter';
+$string['settings:servercreatedfilter_desc'] = 'Enable only after verifying support for users createdAfter (epoch milliseconds) in your Keycloak version. Otherwise all pages are scanned and filtered locally. Creation dates always use createdTimestamp, never modification time.';
+$string['privacy:metadata'] = 'The Keycloak sync plugin does not store personal data.';
+$string['settings:auth'] = 'Authentication method for created users';
+$string['settings:auth_desc'] = 'The Moodle auth plugin name assigned to users created by this sync.';
+$string['settings:clientid'] = 'Keycloak client ID';
+$string['settings:clientid_desc'] = 'A confidential Keycloak client with service account access to read realm users and groups.';
+$string['settings:clientsecret'] = 'Keycloak client secret';
+$string['settings:clientsecret_desc'] = 'Client secret for the confidential Keycloak client.';
+$string['settings:clientcohort'] = 'Client cohort idnumber';
+$string['settings:clientcohort_desc'] = 'Users without the Employee Keycloak group are placed into this cohort.';
+$string['settings:clientpluscohort'] = 'Partner cohort idnumber';
+$string['settings:clientpluscohort_desc'] = 'Non-employee users with the Partner Keycloak group are placed into this cohort.';
+$string['settings:clientplusgroup'] = 'Partner Keycloak group';
+$string['settings:clientplusgroup_desc'] = 'If this group is present in the CSV groups column, the non-employee user is treated as Partner.';
+$string['settings:employeecohort'] = 'Employee cohort idnumber';
+$string['settings:employeecohort_desc'] = 'Users with the Employee Keycloak group are placed into this cohort.';
+$string['settings:employeegroup'] = 'Employee Keycloak group';
+$string['settings:employeegroup_desc'] = 'If this group is present in the CSV groups column, the user is treated as an employee.';
+$string['settings:enabledonly'] = 'Skip disabled Keycloak users';
+$string['settings:enabledonly_desc'] = 'When enabled, disabled Keycloak users are ignored by API sync.';
+$string['settings:keycloakbaseurl'] = 'Keycloak base URL';
+$string['settings:keycloakbaseurl_desc'] = 'Example: https://identity.example.com';
+$string['settings:createdatprofilefield'] = 'Keycloak created date profile field';
+$string['settings:createdatprofilefield_desc'] = 'Shortname of the hidden Moodle custom profile field where Keycloak createdTimestamp is saved as UTC YYYY-MM-DD HH:MM:SS.';
+$string['settings:pagesize'] = 'Keycloak page size';
+$string['settings:pagesize_desc'] = 'Number of users requested from Keycloak per API page.';
+$string['settings:realm'] = 'Keycloak realm';
+$string['settings:realm_desc'] = 'Realm to read users from.';
+$string['settings:requesttimeout'] = 'Keycloak request timeout';
+$string['settings:requesttimeout_desc'] = 'Timeout in seconds for each Keycloak HTTP request.';
+$string['settings:lowerusernames'] = 'Lowercase usernames';
+$string['settings:lowerusernames_desc'] = 'Convert imported usernames to lowercase before lookup or creation.';
+$string['settings:skipmissingemail'] = 'Skip users without email';
+$string['settings:skipmissingemail_desc'] = 'When enabled, users without an email are skipped with a log line and the run continues; later runs pick them up once an email appears in Keycloak. When disabled, phased runs stop on a missing email. Recommended for OAuth 2 based login matching.';
+$string['task:sync_keycloak'] = 'Synchronise users from Keycloak';
+$string['settings:fullreconcilehours'] = 'Full reconcile interval (hours)';
+$string['settings:fullreconcilehours_desc'] = 'The scheduled task runs every 15 minutes but only checks the Keycloak user count. A full reconcile (re-read of the whole history plus removal of cohort members absent from Keycloak) runs when this many hours have elapsed, when the user count decreases, or with the CLI --force-full option.';
+$string['settings:removeabsentusers'] = 'Remove cohort members absent from Keycloak';
+$string['settings:removeabsentusers_desc'] = 'During a full reconcile, members of the three managed cohorts who are no longer found in Keycloak (verified with a per-user lookup) are removed from the managed cohorts. The Moodle account itself is not deleted or suspended.';

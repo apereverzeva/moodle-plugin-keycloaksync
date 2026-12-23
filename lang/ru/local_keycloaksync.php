@@ -1,0 +1,44 @@
+<?php
+// This file is part of Moodle - http://moodle.org/
+
+$string['pluginname'] = 'Синхронизация Keycloak';
+$string['settings:servercreatedfilter'] = 'Keycloak поддерживает createdAfter';
+$string['settings:servercreatedfilter_desc'] = 'Включайте после проверки поддержки фильтра createdAfter (миллисекунды Unix) вашей версией Keycloak. Если выключено, читаются все страницы с локальной фильтрацией. Дата берётся только из createdTimestamp, не из даты изменения.';
+$string['privacy:metadata'] = 'Плагин синхронизации Keycloak не хранит персональные данные.';
+$string['settings:auth'] = 'Метод аутентификации для созданных пользователей';
+$string['settings:auth_desc'] = 'Имя auth-плагина Moodle, которое будет назначено созданным пользователям.';
+$string['settings:clientid'] = 'Client ID в Keycloak';
+$string['settings:clientid_desc'] = 'Confidential client в Keycloak с service account и правами на чтение пользователей и групп realm.';
+$string['settings:clientsecret'] = 'Client secret в Keycloak';
+$string['settings:clientsecret_desc'] = 'Client secret для confidential client в Keycloak.';
+$string['settings:clientcohort'] = 'ID когорты клиентов';
+$string['settings:clientcohort_desc'] = 'Пользователи без группы Employee в Keycloak попадут в эту когорту.';
+$string['settings:clientpluscohort'] = 'ID когорты Partner';
+$string['settings:clientpluscohort_desc'] = 'Пользователи без группы Employee, но с группой Partner в Keycloak попадут в эту когорту.';
+$string['settings:clientplusgroup'] = 'Группа Partner в Keycloak';
+$string['settings:clientplusgroup_desc'] = 'Если эта группа есть в колонке groups, пользователь без Employee считается Partner.';
+$string['settings:employeecohort'] = 'ID когорты сотрудников';
+$string['settings:employeecohort_desc'] = 'Пользователи с группой Employee в Keycloak попадут в эту когорту.';
+$string['settings:employeegroup'] = 'Группа сотрудников в Keycloak';
+$string['settings:employeegroup_desc'] = 'Если эта группа есть в колонке groups, пользователь считается сотрудником.';
+$string['settings:enabledonly'] = 'Пропускать отключённых пользователей Keycloak';
+$string['settings:enabledonly_desc'] = 'Если включено, API-синхронизация игнорирует отключённых пользователей Keycloak.';
+$string['settings:keycloakbaseurl'] = 'Базовый URL Keycloak';
+$string['settings:keycloakbaseurl_desc'] = 'Например: https://identity.example.com';
+$string['settings:createdatprofilefield'] = 'Поле профиля для даты создания в Keycloak';
+$string['settings:createdatprofilefield_desc'] = 'Короткое имя скрытого пользовательского поля Moodle, куда createdTimestamp из Keycloak сохраняется в UTC-формате YYYY-MM-DD HH:MM:SS.';
+$string['settings:pagesize'] = 'Размер страницы Keycloak';
+$string['settings:pagesize_desc'] = 'Сколько пользователей запрашивать из Keycloak за один API-запрос.';
+$string['settings:realm'] = 'Realm Keycloak';
+$string['settings:realm_desc'] = 'Realm, из которого нужно читать пользователей.';
+$string['settings:requesttimeout'] = 'Таймаут запроса Keycloak';
+$string['settings:requesttimeout_desc'] = 'Таймаут в секундах для каждого HTTP-запроса к Keycloak.';
+$string['settings:lowerusernames'] = 'Приводить username к нижнему регистру';
+$string['settings:lowerusernames_desc'] = 'Приводить импортируемые username к нижнему регистру перед поиском и созданием.';
+$string['settings:skipmissingemail'] = 'Пропускать пользователей без email';
+$string['settings:skipmissingemail_desc'] = 'Если включено, пользователи без email пропускаются со строкой в журнале, и проход продолжается; последующие запуски подхватят их, когда email появится в Keycloak. Если выключено, поэтапный проход останавливается на отсутствии email. Рекомендуется при входе через OAuth 2.';
+$string['task:sync_keycloak'] = 'Синхронизировать пользователей из Keycloak';
+$string['settings:fullreconcilehours'] = 'Интервал полной сверки (часы)';
+$string['settings:fullreconcilehours_desc'] = 'Плановая задача выполняется каждые 15 минут, но лишь проверяет количество пользователей Keycloak. Полная сверка (перечитывание всей истории и удаление из управляемых когорт участников, исчезнувших из Keycloak) выполняется по прошествии этого количества часов, при уменьшении числа пользователей или с опцией CLI --force-full.';
+$string['settings:removeabsentusers'] = 'Удалять из когорт участников, исчезнувших из Keycloak';
+$string['settings:removeabsentusers_desc'] = 'При полной сверке участники трёх управляемых когорт, которых больше нет в Keycloak (проверяется отдельным запросом по каждому), удаляются из управляемых когорт. Сама учётная запись Moodle не удаляется и не блокируется.';
